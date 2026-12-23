@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tiếng Trung Hà Sơn</title>
+<meta name="claude:search" content="App học tiếng Trung cho học sinh từ mầm non đến cấp 3 của Trung tâm Tiếng Trung Hà Sơn. Người học chọn cấp độ, học thẻ hình có âm thanh, chơi trò chơi, tập viết, luyện nói, tra kho 572 từ có hình theo YCT, HSK, Boya và tải tài liệu riêng lên để tạo bài ôn. Giao diện xanh lá đậm bóng với rừng tre lớn dần theo tiến độ và gấu trúc. Chinese learning app, flashcards, quiz, giống Monkey Junior hay Duolingo.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#063b2b">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="icon" href="img/logo-s.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--g0:#03231a;--g1:#063b2b;--g2:#0b5a40;--g3:#138a5c;--lit:#5fd39a;--ink:#0c2a20;--mut:#4c6359;--line:#d5e2db;--soft:#eef5f1;--red:#b3160f;--gold:#d79a3a;--zh:"Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--g0);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15}h3{font-size:18px}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.w{max-width:1160px;margin:0 auto;padding-inline:max(16px,3vw)}
+.zh{font-family:var(--zh);font-weight:700;letter-spacing:0}.py{color:var(--g3);font-weight:500}.mut{color:var(--mut)}
+.btn{min-height:46px;padding:10px 20px;border-radius:12px;font-weight:600;background:linear-gradient(#17a06b,#0b6a49);color:#fff;box-shadow:inset 0 1px 0 #7fe0b3,0 2px 6px #03231a40;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:default}.btn.alt{background:#fff;color:var(--g2);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.red{background:linear-gradient(#cf2a20,#a3120c);box-shadow:inset 0 1px 0 #f08a80,0 2px 6px #03231a40}
+.ic{width:46px;height:46px;border-radius:50%;display:inline-grid;place-items:center;background:var(--soft);color:var(--g2);flex:none}.ic svg,.ai svg{width:22px;height:22px}
+svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}header{padding-top:env(safe-area-inset-top)}.pt{padding-top:max(12px,env(safe-area-inset-top))}footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}#insth{background:#fff;padding:12px 0}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(#0d6144,#063b2b);box-shadow:inset 0 1px 0 #4fc48b80,0 1px 0 #03231a;position:relative;z-index:3}
+header .w{display:flex;align-items:center;gap:12px;padding-block:9px}
+header img{width:54px;height:54px;border-radius:50%;box-shadow:0 2px 10px #0006}
+h1{font-size:18px;line-height:1.2;color:#fff}h1 small{display:block;font-size:13px;font-weight:500;color:#bfe3d1}
+header claude-header{margin-left:auto;display:flex;align-items:center;gap:8px;--claude-color:#fff;--claude-background:#ffffff1f}
+.pts{color:#fff;font-size:14px;font-weight:600;background:#ffffff1a;border-radius:99px;padding:6px 14px;min-height:44px;white-space:nowrap}
+nav{background:var(--g1);position:relative;z-index:2}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+nav a{flex:none;color:#cfe9dc;text-decoration:none;font-weight:600;font-size:15px;padding:10px 15px;border-radius:11px;min-height:44px}
+nav a[aria-current]{background:linear-gradient(#fff,#dcefe5);color:var(--g1);box-shadow:0 2px 8px #0004}
+nav a.up{margin-left:auto}
+</style>
+<header><div class="w"><img src="img/logo.png" alt="Logo Trung tâm Tiếng Trung Hà Sơn"><h1>Tiếng Trung Hà Sơn<small>Mở lối tương lai</small></h1><claude-header><button class="btn red" id="inst" hidden>Cài app</button><button class="pts" id="pts" title="Xem tiến độ"></button></claude-header></div></header><div id="insth" hidden><p class="w">Trên iPhone, mở trang này bằng Safari, bấm nút Chia sẻ rồi chọn <b>Thêm vào MH chính</b>.</p></div>
+<nav aria-label="Cấp độ"><div class="w" id="tabs"></div></nav>
+<style>
+.grove{position:relative;overflow:hidden;background:radial-gradient(90% 70% at 72% 0,#1c9a69 0,#0b5a40 45%,#063b2b 100%)}
+.grove>svg{position:absolute;inset:auto 0 0;width:100%;height:78%}
+.gh{position:relative;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between;color:#fff;padding-top:22px}.gh p{color:#cdebdc;font-size:15px}
+.row{padding-inline:clamp(0px,2.6vw,34px);position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(68px,1fr);grid-template-rows:1fr auto;column-gap:4px;overflow-x:auto;overflow-y:hidden;padding-top:16px;scrollbar-width:none}
+.st{grid-row:1/3;display:grid;grid-template-rows:subgrid;justify-items:center;padding:0 2px 16px;color:#fff;border-radius:14px}
+.sk{align-self:end;display:flex;flex-direction:column;align-items:center}.st .pd{height:clamp(92px,13vw,150px);margin-bottom:-7px;position:relative;z-index:1;filter:drop-shadow(0 6px 8px #0006)}
+.sg{width:clamp(26px,4vw,40px);height:clamp(25px,3vw,33px);border-radius:7px;margin-top:2px;background:#ffffff12;box-shadow:inset 0 0 0 1.5px #ffffff38;position:relative}
+.sg.on{background:linear-gradient(90deg,#0d7a4c 0,#37c083 22%,#d6ffe6 33%,#35b97c 46%,#0c6e46 82%,#0a5638);box-shadow:0 0 0 1px #053524,0 0 14px #46d49355}
+.sg.on.lf::after{content:"";position:absolute;left:92%;top:1px;width:30px;height:13px;background:linear-gradient(90deg,#1f9a62,#7be0ad);border-radius:0 100% 0 100%;transform:rotate(-16deg)}
+.sg.on.lf:nth-child(even)::after{left:auto;right:92%;border-radius:100% 0 100% 0;transform:rotate(16deg)}
+.nm{margin-top:10px;font-size:14px;font-weight:600;line-height:1.25;text-align:center;padding:7px 9px;border-radius:10px;background:#03231a99;overflow-wrap:break-word;max-width:100%;align-self:stretch}
+.nm .zh{display:block;font-size:17px}.st[aria-pressed=true] .nm{background:linear-gradient(#fff,#dff1e8);color:var(--g1);box-shadow:0 3px 12px #0006}
+main{background:#fff}
+@media(max-width:560px){.nm{font-size:13px;padding:6px 4px}.nm .zh{font-size:15px}.row{column-gap:0}.pts span{display:none}nav .w{gap:0;padding-inline:6px}nav a{font-size:14px;padding:11px 7px}}
+</style>
+<section class="grove" id="grove"><svg viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="m1" x2="0" y2="1"><stop stop-color="#2b9c70"/><stop offset="1" stop-color="#0c6144"/></linearGradient><linearGradient id="m2" x2="0" y2="1"><stop stop-color="#12734f"/><stop offset="1" stop-color="#07432f"/></linearGradient><linearGradient id="rv" x2="1"><stop stop-color="#0f6f86"/><stop offset=".5" stop-color="#69cbd8"/><stop offset="1" stop-color="#0f6f86"/></linearGradient></defs><path fill="url(#m1)" opacity=".55" d="M0 210C70 180 100 70 170 60s90 110 150 120S430 60 510 40s110 130 180 150 130-90 210-90 110 90 170 90 90-40 130-50v260H0Z"/><path fill="url(#m2)" d="M0 290c60-20 110-110 190-110s130 110 220 110 140-80 230-80 150 90 240 90 130-100 200-100 90 50 120 60v140H0Z"/><path fill="url(#rv)" opacity=".6" d="M0 372c220-46 380 14 620-8s360-44 580-20v12c-220-18-380 12-590 30S210 356 0 392Z"/><path fill="#04291e" d="M0 384c240-24 420 8 640 0s380-20 560-6v22H0Z"/></svg><div class="w"><div class="gh"><h2 id="gt"></h2><p id="gs"></p></div><div class="chips" id="sets" style="position:relative;margin-top:6px"></div><div class="row" id="row"></div></div></section>
+<style>
+.khos{background:radial-gradient(80% 120% at 85% 0,#1c9a69,#0b5a40 50%,#063b2b);color:#fff;padding-block:24px 22px}.khos .g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center}.khos img{height:128px;grid-row:1/4;grid-column:2;filter:drop-shadow(0 6px 8px #0006)}.khos p{color:#cdebdc}
+#q{max-width:480px;border:0;color:var(--ink);margin-top:8px;font-family:"Be Vietnam Pro",var(--zh)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:4px}.chips button{flex:none;min-height:44px;padding:8px 16px;border-radius:99px;font-weight:600;font-size:15px;background:#ffffff1f;color:#fff}.chips button[aria-pressed=true]{background:linear-gradient(#fff,#dcefe5);color:var(--g1)}
+.chips.lt button{background:var(--soft);color:var(--g2)}.chips.lt button[aria-pressed=true]{background:linear-gradient(#0e6b4b,#074531);color:#fff}
+@media(max-width:560px){.khos img{height:84px;grid-row:1/3}#q{grid-column:1/3}.khos .chips{margin-inline:-16px;padding-inline:16px}}
+</style>
+<section class="khos" id="khos" hidden><div class="w"><div class="g"><h2>Kho từ Hà Sơn</h2><img src="img/panda.png" alt=""><p><span id="hn">572</span> từ có hình và câu mẫu, soạn theo giáo án YCT, HSK và Boya.</p><input type="text" id="q" aria-label="Tìm từ" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa" autocomplete="off"></div><div class="chips" id="by" style="margin-top:14px"></div></div></section>
+<main>
+<style>
+.up1{background:linear-gradient(#0b5a40,#063b2b);color:#fff;padding-block:28px 32px}
+.up1 .g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:stretch;margin-top:18px}
+.drop{border:2px dashed #7fd9ad;border-radius:18px;background:#ffffff14;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:230px}.drop.over{background:#ffffff33}.drop img{height:112px}
+.box{background:#fff;color:var(--ink);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+label{font-weight:600;font-size:15px}input[type=text],textarea,select{width:100%;border:1.5px solid #b9cdc3;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px;min-height:46px}textarea{resize:vertical;min-height:92px;font-family:"Be Vietnam Pro",var(--zh)}
+#parts{display:grid;gap:6px;max-height:210px;overflow:auto}#parts label{display:flex;gap:10px;align-items:center;font-weight:400;font-size:14px;background:var(--soft);border-radius:9px;padding:9px 11px;min-height:44px}#parts input{width:20px;height:20px;flex:none;accent-color:var(--g3)}#parts span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#msg{font-size:15px;min-height:1.5em}.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#138a5c,#5fd39a);transition:width .3s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.up1 .g{grid-template-columns:minmax(0,1fr)}.drop{min-height:0}.drop img{height:84px}}
+</style>
+<section class="up1" id="upl" hidden><div class="w"><h2>Biến tài liệu thành bài ôn</h2><p style="color:#cdebdc;margin-top:6px;max-width:64ch">Tải hoặc dán danh sách từ có sẵn nghĩa, mỗi từ một dòng: chữ Hán, pinyin, nghĩa. App làm thẻ có âm thanh, câu hỏi, bài tập viết và luyện nói.</p>
+<div class="g"><div class="drop" id="drop"><img src="img/panda.png" alt=""><p id="fname"><b>Kéo tệp vào đây</b> hoặc chọn từ máy<br><span style="font-size:14px;color:#cdebdc">Word, PDF, PowerPoint, Excel hoặc văn bản có danh sách từ</span></p><button class="btn" id="pick">Chọn tệp</button><input type="file" id="file" hidden accept=".pdf,.docx,.pptx,.xlsx,.txt,.csv,.md"></div>
+<div class="box"><div><label for="paste">Hoặc dán nội dung</label><textarea id="paste" placeholder="Dán bài khóa hoặc danh sách từ, ví dụ: 苹果 | píngguǒ | quả táo"></textarea></div><div id="parts" hidden></div>
+<div class="two"><div><label for="dlv">Dành cho</label><select id="dlv"></select></div><div id="whw"><label for="wh">Lưu vào</label><select id="wh"><option value="me">Của riêng tôi</option><option value="lib">Kho chung</option></select></div></div>
+<div id="gvw" hidden><label for="gv">Mã giáo viên</label><input type="password" id="gv" autocomplete="off" placeholder="Cần có để AI soạn bài"><p class="mut" style="font-size:14px;margin-top:4px">AI soạn bài chỉ dành cho giáo viên. Không tải lên thông tin cá nhân của học sinh.</p></div>
+<button class="btn red" id="make">Tạo bài ôn</button><div class="bar" id="pb" hidden><i></i></div><p id="msg" role="status" class="mut"></p></div></div></div></section>
+<style>
+.panel{padding-block:26px 40px}.ph{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:16px}.ph .zh{color:var(--red);font-size:1.05em;margin-right:8px}.ph .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ac{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 14px;border-radius:15px;background:linear-gradient(#0e6b4b,#074531);color:#fff;box-shadow:inset 0 1px 0 #55cc93,0 3px 10px #03231a33;min-height:70px;font-weight:600}
+.ac:hover{filter:brightness(1.12)}.ac .ai{width:40px;height:40px;border-radius:11px;background:linear-gradient(#fff,#cfeadc);color:var(--g2);display:grid;place-items:center;flex:none}.ac.nx{background:linear-gradient(#cf2a20,#980f09);box-shadow:inset 0 1px 0 #f08a80,0 3px 10px #03231a33}.ac.nx .ai{color:var(--red)}
+.stars{display:flex;gap:2px;margin-top:3px}.stars svg{width:16px;height:16px;fill:#ffffff40}.stars svg.on{fill:#ffc83d}
+.ws{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.wd{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;padding:14px 10px 12px;border-radius:15px;background:var(--soft);box-shadow:inset 0 -3px 0 #cfe3d8}.wd:hover,.wd.pl{background:#dcf0e5}.wd .zh{font-size:30px;line-height:1.3}.wd .pic{width:84px;height:84px}.pic.sp{display:block;background-repeat:no-repeat;aspect-ratio:200/170;height:auto!important}.wd .pic.sp{width:112px}.cd .pic.sp{width:min(240px,56vw)}.op .pic.sp{width:min(150px,34vw)}.mm .pic.sp{width:100%}.wd i{font-style:normal;font-size:13px;color:var(--mut);margin-top:auto;padding-top:4px}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}.tt{background:var(--soft);border-radius:15px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.3;box-shadow:inset 0 -3px 0 #cfe3d8}.tt .pic{width:92px;margin-bottom:4px}.tt b{font-size:15px;font-weight:600}.tt small{font-size:13px;color:var(--mut);margin-top:auto}.tt:hover{background:#dcf0e5}.tt[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2.5px var(--g3)}.tg.bk{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.wd small{font-size:14px;color:var(--mut)}
+.ss{display:grid;gap:8px;margin-top:12px}.s1{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.s1 .zh{font-size:20px}
+.sec{margin-top:30px}.dk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}.dc{text-align:left;padding:16px;border-radius:16px;background:var(--soft);box-shadow:inset 0 -3px 0 #cfe3d8;display:grid;gap:4px}.dc[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2.5px var(--g3)}.dc .zh{font-size:20px;color:var(--red);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:480px){.tg{grid-template-columns:repeat(3,1fr)}.tg.bk{grid-template-columns:repeat(4,1fr)}.tt{padding-inline:4px}.ws{grid-template-columns:1fr 1fr}.acts{grid-template-columns:1fr 1fr}.ac{flex-direction:column;align-items:flex-start;gap:8px}}
+.note{margin-top:18px;background:var(--soft);border-radius:15px;padding:14px 18px;display:grid;gap:2px}.note b{font-size:19px;color:var(--red);font-family:"Be Vietnam Pro",var(--zh)}.rt{font-weight:500;font-size:20px;line-height:1.85;max-width:34em}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kp div{background:linear-gradient(#0e6b4b,#074531);color:#cdebdc;border-radius:15px;padding:12px;font-size:14px;text-align:center}.kp b{display:block;font-size:34px;line-height:1.15;color:#fff}.pr{display:grid;grid-template-columns:90px 1fr;gap:2px 12px;align-items:center}.pr span{grid-column:2;font-size:14px;color:var(--mut)}.pr .bar{height:12px}
+footer{background:var(--g1);color:#cdebdc;font-size:14px;padding-block:20px}footer b{color:#fff}
+</style>
+<div class="w panel" id="panel"></div>
+</main>
+<footer><div class="w"><p><b>Trung tâm Tiếng Trung Hà Sơn.</b> Từ, hình và câu mẫu lấy từ tài liệu của trung tâm. Bài đọc và ghi nhớ ngữ pháp là nội dung soạn thêm, giáo viên cần duyệt trước khi dùng dạy. Dữ liệu nét chữ: Hanzi Writer, Make Me a Hanzi (Arphic Public License). Bài học và tiến độ lưu ngay trên máy của bạn.</p></div></footer>
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:radial-gradient(90% 60% at 50% 0,#17905f,#063b2b 70%);color:#fff}
+#play{overflow:auto}.pt{display:flex;align-items:center;gap:14px;padding:12px max(14px,3vw)}.pt .bar{flex:1;background:#ffffff2e}.pt .ic{background:#ffffff22;color:#fff}
+#stage{max-width:760px;margin:0 auto;padding:4px 16px 32px;min-height:calc(100% - 72px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.cd{width:min(420px,100%);background:#fff;color:var(--ink);border-radius:26px;padding:24px 20px;box-shadow:0 18px 40px #0005,inset 0 2px 0 #fff;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cd .pic{width:min(210px,48vw);height:min(210px,48vw)}.cd .zh{font-size:clamp(54px,15vw,84px);line-height:1.2}.cd.sm .zh{font-size:clamp(28px,7vw,40px)}.cd .py{font-size:23px}.cd .vi{font-size:19px;font-weight:600}
+.ex{display:grid;gap:1px;margin-top:10px;background:var(--soft);border-radius:14px;padding:10px 14px;font-size:15px;width:100%}.cd .ex .zz{font:500 20px/1.5 var(--zh)}.cd .ex .py{font-size:15px}
+.fx{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.big{width:104px;height:104px;border-radius:50%;background:linear-gradient(#fff,#cdeadb);color:var(--g2);display:grid;place-items:center;box-shadow:0 10px 24px #0005}.big svg{width:48px;height:48px}.big.rec{background:linear-gradient(#e8443a,#a3120c);color:#fff}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.op button,.tl button,.mm button{background:#fff;color:var(--ink);border-radius:18px;min-height:84px;padding:12px;font-size:18px;font-weight:600;box-shadow:0 5px 0 #02201780;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.op .zh{font-size:32px}.op.tx{grid-template-columns:1fr}.op.tx button{min-height:58px}.op.tx .zh{font-size:20px}.op .pic{width:min(130px,30vw);height:min(130px,30vw)}
+.op .ok,.mm .ok{background:#c9f5dc;box-shadow:0 0 0 4px #4fdc97}.op .no{background:#ffd9d5;box-shadow:0 0 0 4px #f0685d}
+.op .py{font-size:22px;color:var(--ink)}.op .tn{width:70px;height:36px}
+.mm{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}.mm button{aspect-ratio:1;padding:5px;min-height:0;font-size:15px}.mm .dn{background:linear-gradient(135deg,#d3362b,#98100a)}.mm .dn::before{content:"汉";font:700 28px var(--zh);color:#ffd98a}.mm .zh{font-size:clamp(20px,5.4vw,32px)}.mm .pic{width:100%;height:100%}
+@media(max-width:480px){.mm{grid-template-columns:repeat(3,1fr)}.mm button{font-size:14px}}
+.tl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:70px;width:100%}.tl button{min-height:58px;padding:8px 18px;font:700 25px var(--zh)}.tl.an{border-bottom:2px solid #ffffff59;padding-bottom:14px}
+.rd{background:#fff;color:var(--ink);border-radius:20px;padding:20px;text-align:left;width:100%}.rd .zh{font-size:21px;line-height:1.9;font-weight:500}.rd details{margin-top:8px}summary{cursor:pointer;color:var(--g2);font-weight:600;min-height:32px}
+#hz{background:#fff;border-radius:24px;box-shadow:0 14px 34px #0005;background-image:linear-gradient(#dfe9e4,#dfe9e4),linear-gradient(#dfe9e4,#dfe9e4);background-size:1px 100%,100% 1px;background-position:center;background-repeat:no-repeat;touch-action:none;line-height:0}
+.hd{font-size:20px;font-weight:600}.fb{min-height:28px;font-size:17px;font-weight:600}.ch{display:flex;gap:4px;font:700 44px var(--zh);justify-content:center;flex-wrap:wrap}.ch i{font-style:normal;border-radius:10px;padding:0 6px}.ch .a{background:#c9f5dc;color:#07432f}.ch .b{background:#ffe2a6;color:#6b4300}.ch .c{background:#ffd9d5;color:#8d0f08}
+.end img{height:210px;filter:drop-shadow(0 12px 14px #0006)}.end .stars{justify-content:center}.end .stars svg{width:54px;height:54px}
+#edit .in{max-width:900px;margin:18px auto;background:#fff;color:var(--ink);border-radius:20px;padding:20px;display:grid;gap:14px;width:calc(100% - 24px)}.er{display:grid;grid-template-columns:1fr 1.1fr 1.4fr 46px;gap:8px;margin-bottom:8px}.er input{padding:8px 10px}.er .ic{border-radius:10px}
+@media(max-width:560px){.er{grid-template-columns:1fr 1fr 46px;border-bottom:1px solid var(--line);padding-bottom:10px}.er :nth-child(3){grid-column:1/3;grid-row:2}.er .ic{grid-column:3;grid-row:1}}
+</style>
+<dialog id="play" aria-label="Bài luyện"><div class="pt"><button class="ic" id="quit" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><i id="pi"></i></div></div><div id="stage"></div></dialog>
+<dialog id="edit" aria-label="Sửa bài ôn"><div class="in" id="ed"></div></dialog>
+<script src="data.js"></script><script src="hason.js"></script><script src="lib/py.js"></script><script src="pics.js"></script><script src="lib/hanzi-writer.min.js"></script><script src="app.js"></script><script src="pwa.js"></script>
+</body>
+</html>
