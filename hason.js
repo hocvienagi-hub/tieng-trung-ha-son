@@ -53,14 +53,14 @@ const HS_WORDS = `1|一|yī|số 1, một|我 有 一 个 苹果 。|Wǒ yǒu y�
 3|妻子|qīzi|vợ|妻子 觉得 今天 很 快乐 。|Qīzi juéde jīntiān hěn kuàilè.|Người vợ thấy hôm nay rất vui.|HSK 2 B8|42
 3|夫妻|fūqī|vợ chồng|他们 夫妻 都 是 医生 。|Tāmen fūqī dōu shì yīshēng.|Hai vợ chồng họ đều là bác sĩ.|HSK 3 B13|43
 3|女朋友|nǚpéngyou|bạn gái|你 女 朋友 是 哪 国 人 ？|Nǐ nǚ péngyou shì nǎ guó rén?|Bạn gái anh là người nước nào?|HSK 1 B3|42
-3|男朋友|nánpéngyou|bạn trai|她 男朋友 是 医生 。|Tā nánpéngyou shì yīshēng.|Bạn trai cô ấy là bác sĩ.|HSK 1 B15|44
+3|男朋友|nánpéngyou|bạn trai|她 男朋友 是 医生 。|Tā nánpéngyou shì yīshēng.|Bạn trai cô ấy là bác sĩ.|HSK 1 B15|41
 3|朋友|péngyou|bạn bè|她 是 我 的 好 朋友 。|Tā shì wǒ de hǎo péngyou.|Bạn ấy là bạn tốt của mình.|YCT 2 B8,Boya B3,HSK 1 B9|45
 3|男|nán|nam, con trai|他 是 男 老师 。|Tā shì nán lǎoshī.|Thầy ấy là thầy giáo.|YCT 3 B1,Boya B15,HSK 1 B10|46
 3|女|nǚ|nữ, con gái|她 是 女 老师 。|Tā shì nǚ lǎoshī.|Cô ấy là cô giáo.|YCT 3 B1,Boya B15,HSK 1 B10|30
 3|男生|nánshēng|nam sinh|为了 准备 运动会 ， 你们 几 个 男生 每 天 都 练 球 。|Wèile zhǔnbèi yùndònghuì, nǐmen jǐ ge nánshēng měi tiān dōu liàn qiú.|Để chuẩn bị cho hội thao, mấy bạn nam các cậu ngày nào cũng tập bóng.|HSK 3 B9|47
 3|女生|nǚshēng|nữ sinh|你们 女生 一起 玩儿 ， 我 去 干 什么 ？|Nǐmen nǚshēng yìqǐ wánr, wǒ qù gàn shénme?|Các bạn nữ chơi với nhau, mình đến làm gì?|Boya B24,HSK 3 B14|48
 3|男孩儿|nánháir|cậu bé|那个 男孩儿 是 我 弟弟 。|Nàge nánháir shì wǒ dìdi.|Cậu bé kia là em trai tôi.|HSK 2 B9|47
-3|女孩儿|nǚháir|bé gái, cô gái|我 记得 你 跟 我 说过 ， 是 个 女孩儿 ， 学 得 也 很 好 。|Wǒ jìde nǐ gēn wǒ shuōguo, shì ge nǚháir, xué de yě hěn hǎo.|Anh nhớ em từng kể, là một bé gái, học cũng giỏi.|HSK 2 B14|49
+3|女孩儿|nǚháir|bé gái, cô gái|我 记得 你 跟 我 说过 ， 是 个 女孩儿 ， 学 得 也 很 好 。|Wǒ jìde nǐ gēn wǒ shuōguo, shì ge nǚháir, xué de yě hěn hǎo.|Anh nhớ em từng kể, là một bé gái, học cũng giỏi.|HSK 2 B14|48
 3|小孩儿|xiǎoháir|trẻ con; con|对 ， 我 也 帮 他们 家 的 小孩儿 学 中文 。|Duì, wǒ yě bāng tāmen jiā de xiǎoháir xué Zhōngwén.|Ừ, em cũng giúp con nhà họ học tiếng Trung.|HSK 2 B14|50
 3|小朋友|xiǎopéngyou|bạn nhỏ, trẻ em|小朋友们 好 ！|Xiǎopéngyoumen hǎo!|Chào các bạn nhỏ!|HSK 1 B11|50
 3|老人|lǎorén|người già|公园 里 有 很 多 老人 。|Gōngyuán li yǒu hěn duō lǎorén.|Trong công viên có nhiều người già.|HSK 3 B15|51
@@ -104,7 +104,7 @@ const HS_WORDS = `1|一|yī|số 1, một|我 有 一 个 苹果 。|Wǒ yǒu y�
 5|腿|tuǐ|chân|希望 我 的 腿 能 快 一点儿 好 。|Xīwàng wǒ de tuǐ néng kuài yìdiǎnr hǎo.|Mong chân tôi mau khỏi.|HSK 3 B8|88
 5|脸|liǎn|mặt|她 的 脸 红 了 。|Tā de liǎn hóng le.|Mặt cô ấy đỏ lên.|HSK 3 B16|89
 5|头|tóu|đầu|他 的 头 很 大 。|Tā de tóu hěn dà.|Đầu của anh ấy rất to.|Boya B21,HSK 2 B11|90
-5|身体|shēntǐ|cơ thể, sức khoẻ|我 身体 不 舒服 。|Wǒ shēntǐ bù shūfu.|Con thấy trong người khó chịu.|YCT 4 B4,Boya B20,HSK 2 B11|91
+5|身体|shēntǐ|cơ thể, sức khoẻ|我 身体 不 舒服 。|Wǒ shēntǐ bù shūfu.|Con thấy trong người khó chịu.|YCT 4 B4,Boya B20,HSK 2 B11|28
 5|汗|hàn|mồ hôi|你 出 了 很 多 汗 。|Nǐ chū le hěn duō hàn.|Bạn ra nhiều mồ hôi quá.|Boya B25|92
 6|医院|yīyuàn|bệnh viện|妈妈 在 医院 。|Māma zài yīyuàn.|Mẹ ở bệnh viện.|YCT 2 B10,Boya B20,HSK 1 B7|93
 6|药|yào|thuốc|你 感冒 了 ， 吃 一点儿 药 吧 。|Nǐ gǎnmào le, chī yìdiǎnr yào ba.|Con bị cảm, uống chút thuốc đi.|YCT 4 B4,Boya B20,HSK 1 B12|94
@@ -160,7 +160,7 @@ const HS_WORDS = `1|一|yī|số 1, một|我 有 一 个 苹果 。|Wǒ yǒu y�
 8|糖|táng|kẹo, đường|爸爸 ， 把 糖 给 我 吧 。|Bàba, bǎ táng gěi wǒ ba.|Bố ơi, cho con kẹo đi.|YCT 3 B11|141
 8|巧克力|qiǎokèlì|sô-cô-la|巧克力 有点儿 甜 ， 她 不 喜欢 甜 的 。|Qiǎokèlì yǒudiǎnr tián, tā bù xǐhuan tián de.|Sô-cô-la hơi ngọt, cô ấy không thích đồ ngọt.|Boya B15|142
 8|冰激凌|bīngjīlíng|kem|孩子们 都 爱 吃 冰激凌 。|Háizimen dōu ài chī bīngjīlíng.|Trẻ con đều thích ăn kem.|Boya B24|143
-8|方便面|fāngbiànmiàn|mì ăn liền|我 不 想 吃 方便面 。|Wǒ bù xiǎng chī fāngbiànmiàn.|Tôi không muốn ăn mì gói.|HSK 3 B2|144
+8|方便面|fāngbiànmiàn|mì ăn liền|我 不 想 吃 方便面 。|Wǒ bù xiǎng chī fāngbiànmiàn.|Tôi không muốn ăn mì gói.|HSK 3 B2|128
 8|外卖|wàimài|đồ ăn giao tận nơi|他们 家 还 能 送 外卖 ？|Tāmen jiā hái néng sòng wàimài?|Quán này còn giao đồ ăn à?|HSK 3 B2|145
 8|早饭|zǎofàn|bữa sáng|我 还 没 吃 早饭 。|Wǒ hái méi chī zǎofàn.|Tôi chưa ăn sáng.|Boya B24,HSK 1 B13|146
 8|午饭|wǔfàn|bữa trưa|我 在 学校 吃 午饭 。|Wǒ zài xuéxiào chī wǔfàn.|Mình ăn trưa ở trường.|HSK 1 B8|147
@@ -170,7 +170,7 @@ const HS_WORDS = `1|一|yī|số 1, một|我 有 一 个 苹果 。|Wǒ yǒu y�
 8|麦当劳|Màidāngláo|McDonald's (tên riêng)|我 想 吃 麦当劳 。|Wǒ xiǎng chī Màidāngláo.|Mình muốn ăn McDonald's.|Boya B20|151
 8|炒|chǎo|xào|妈妈 会 炒 菜 。|Māma huì chǎo cài.|Mẹ biết xào rau.|Boya B20|152
 8|甜|tián|ngọt|巧克力 有点儿 甜 ， 她 不 喜欢 甜 的 。|Qiǎokèlì yǒudiǎnr tián, tā bù xǐhuan tián de.|Sô-cô-la hơi ngọt, cô ấy không thích đồ ngọt.|Boya B15,HSK 3 B7|153
-8|好吃|hǎochī|ngon (đồ ăn)|这个 包子 真 好吃 ！|Zhège bāozi zhēn hǎochī!|Bánh bao này ngon thật!|YCT 2 B5,Boya B18,HSK 1 B6|154
+8|好吃|hǎochī|ngon (đồ ăn)|这个 包子 真 好吃 ！|Zhège bāozi zhēn hǎochī!|Bánh bao này ngon thật!|YCT 2 B5,Boya B18,HSK 1 B6|118
 8|面食|miànshí|đồ ăn làm từ bột mì|他 不 喜欢 吃 面食 。|Tā bù xǐhuan chī miànshí.|Anh ấy không thích ăn đồ làm từ bột mì.|Boya B18|155
 9|水|shuǐ|nước|牛奶 和 水 ， 你 喝 哪个 ？|Niúnǎi hé shuǐ, nǐ hē nǎge?|Sữa và nước, bạn uống cái nào?|YCT 1 B11,Boya B9,HSK 1 B12|156
 9|茶|chá|trà|我 喜欢 喝 茶 。|Wǒ xǐhuan hē chá.|Mình thích uống trà.|YCT 2 B6,Boya B17,HSK 1 B13|157
@@ -188,7 +188,7 @@ const HS_WORDS = `1|一|yī|số 1, một|我 有 一 个 苹果 。|Wǒ yǒu y�
 10|狗|gǒu|con chó|这 是 谁 的 狗 ？|Zhè shì shéi de gǒu?|Đây là chó của ai?|YCT 1 B7,Boya B10,HSK 1 B9|168
 10|鸟|niǎo|con chim|你 看 ， 那儿 有 很 多 小 鸟 。|Nǐ kàn, nàr yǒu hěn duō xiǎo niǎo.|Bạn nhìn kìa, ở kia có nhiều chim nhỏ.|YCT 1 B7,HSK 2 B15|169
 10|熊猫|xióngmāo|gấu trúc|熊猫 很 可爱 。|Xióngmāo hěn kě'ài.|Gấu trúc rất đáng yêu.|YCT 2 B9|170
-10|大熊猫|dàxióngmāo|gấu trúc lớn|大熊猫 的 生活 真 舒服 啊 ！|Dàxióngmāo de shēnghuó zhēn shūfu a!|Cuộc sống của gấu trúc sướng thật!|HSK 3 B16|171
+10|大熊猫|dàxióngmāo|gấu trúc lớn|大熊猫 的 生活 真 舒服 啊 ！|Dàxióngmāo de shēnghuó zhēn shūfu a!|Cuộc sống của gấu trúc sướng thật!|HSK 3 B16|170
 10|老虎|lǎohǔ|con hổ|这些 老虎 谁 跑 得 快 ？|Zhèxiē lǎohǔ shéi pǎo de kuài?|Những con hổ này con nào chạy nhanh?|YCT 3 B10|172
 10|马|mǎ|ngựa|草原 上 有 很 多 马 。|Cǎoyuán shang yǒu hěn duō mǎ.|Trên thảo nguyên có nhiều ngựa.|HSK 3 B4|173
 10|牛|niú|bò|草原 上 有 很 多 牛 和 羊 。|Cǎoyuán shang yǒu hěn duō niú hé yáng.|Trên thảo nguyên có nhiều bò và cừu.|HSK 3 B4|174
@@ -460,7 +460,7 @@ const HS_WORDS = `1|一|yī|số 1, một|我 有 一 个 苹果 。|Wǒ yǒu y�
 19|西北|xīběi|tây bắc|西安 在 中国 的 西北 。|Xī'ān zài Zhōngguó de xīběi.|Tây An ở phía tây bắc Trung Quốc.|HSK 3 B15|416
 19|东北|Dōngběi|Đông Bắc (TQ)|还 没 决定 ， 可能 去 东北 。|Hái méi juédìng, kěnéng qù Dōngběi.|Chưa quyết định, có lẽ đi Đông Bắc.|Boya B26|417
 19|南方|nánfāng|phương nam|南方 人 不 吃 饺子 吗 ？|Nánfāng rén bù chī jiǎozi ma?|Người phương Nam không ăn sủi cảo ạ?|Boya B18,HSK 3 B13|418
-19|北方|běifāng|phương bắc|大部分 北方 人 都 喜欢 吃 饺子 。|Dàbùfen běifāng rén dōu xǐhuan chī jiǎozi.|Phần lớn người phương Bắc đều thích.|Boya B18,HSK 3 B13|419
+19|北方|běifāng|phương bắc|大部分 北方 人 都 喜欢 吃 饺子 。|Dàbùfen běifāng rén dōu xǐhuan chī jiǎozi.|Phần lớn người phương Bắc đều thích.|Boya B18,HSK 3 B13|414
 19|方向|fāngxiàng|phương hướng|你 走错 方向 了 。|Nǐ zǒucuò fāngxiàng le.|Bạn đi nhầm hướng rồi.|HSK 3 B17|420
 20|运动|yùndòng|thể thao, vận động|你 喜欢 什么 运动 ？|Nǐ xǐhuan shénme yùndòng?|Bạn thích môn thể thao nào?|YCT 3 B2,HSK 2 B7|421
 20|篮球|lánqiú|bóng rổ|你 篮球 打 得 怎么样 ？|Nǐ lánqiú dǎ de zěnmeyàng?|Bạn chơi bóng rổ thế nào?|HSK 2 B7|422
@@ -476,7 +476,7 @@ const HS_WORDS = `1|一|yī|số 1, một|我 有 一 个 苹果 。|Wǒ yǒu y�
 20|爬|pá|leo, trèo|我 觉得 爬 山 累 得 很 。|Wǒ juéde pá shān lèi de hěn.|Tôi thấy leo núi mệt lắm.|HSK 3 B5|429
 20|跳舞|tiàowǔ|nhảy múa|奶奶 在 跳舞 呢 。|Nǎinai zài tiàowǔ ne.|Bà đang múa.|YCT 3 B3,Boya B16,HSK 2 B14|430
 20|唱歌|chànggē|hát|爷爷 在 唱歌 呢 。|Yéye zài chànggē ne.|Ông đang hát.|YCT 3 B3|431
-20|唱|chàng|hát|不 ， 我 想 唱 一 首 民歌 。|Bù, wǒ xiǎng chàng yì shǒu míngē.|Không, mình muốn hát một bài dân ca.|Boya B12,HSK 1 B9|432
+20|唱|chàng|hát|不 ， 我 想 唱 一 首 民歌 。|Bù, wǒ xiǎng chàng yì shǒu míngē.|Không, mình muốn hát một bài dân ca.|Boya B12,HSK 1 B9|332
 20|歌|gē|bài hát|我 喜欢 这 首 歌 。|Wǒ xǐhuan zhè shǒu gē.|Tôi thích bài hát này.|Boya B12,HSK 1 B9|433
 20|音乐|yīnyuè|âm nhạc|我 喜欢 中国 音乐 。|Wǒ xǐhuan Zhōngguó yīnyuè.|Tôi thích âm nhạc Trung Quốc.|Boya B3,HSK 3 B5|433
 20|音乐会|yīnyuèhuì|buổi hòa nhạc|我 去 听 音乐会 。|Wǒ qù tīng yīnyuèhuì.|Mình đi nghe hòa nhạc.|Boya B16|434
@@ -487,7 +487,7 @@ const HS_WORDS = `1|一|yī|số 1, một|我 有 一 个 苹果 。|Wǒ yǒu y�
 20|散步|sànbù|đi dạo|晚饭 以后 我们 去 散步 。|Wǎnfàn yǐhòu wǒmen qù sànbù.|Sau bữa tối chúng tôi đi dạo.|Boya B25|439
 20|游戏|yóuxì|trò chơi|弟弟 喜欢 玩 游戏 。|Dìdi xǐhuan wán yóuxì.|Em trai thích chơi trò chơi.|HSK 3 B15|440
 20|表演|biǎoyǎn|biểu diễn|他 表演 得 很 好 。|Tā biǎoyǎn de hěn hǎo.|Anh ấy biểu diễn rất hay.|Boya B29,HSK 3 B14|441
-20|购物|gòuwù|mua sắm|周末 我 常常 去 购物 。|Zhōumò wǒ chángcháng qù gòuwù.|Cuối tuần tôi thường đi mua sắm.|Boya B13|442
+20|购物|gòuwù|mua sắm|周末 我 常常 去 购物 。|Zhōumò wǒ chángcháng qù gòuwù.|Cuối tuần tôi thường đi mua sắm.|Boya B13|274
 20|聚会|jùhuì|họp mặt, liên hoan|周末 我们 有 聚会 。|Zhōumò wǒmen yǒu jùhuì.|Cuối tuần chúng tôi có buổi họp mặt.|Boya B24|443
 20|晚会|wǎnhuì|buổi dạ hội, đêm văn nghệ|今天 的 晚会 很 热闹 。|Jīntiān de wǎnhuì hěn rènao.|Đêm văn nghệ hôm nay rất vui.|Boya B29,HSK 3 B13|444
 20|展览|zhǎnlǎn|triển lãm|这个 展览 很 有 意思 。|Zhège zhǎnlǎn hěn yǒu yìsi.|Triển lãm này rất thú vị.|Boya B24|269
@@ -501,8 +501,8 @@ const HS_WORDS = `1|一|yī|số 1, một|我 有 一 个 苹果 。|Wǒ yǒu y�
 21|睡觉|shuìjiào|ngủ, đi ngủ|冬天 它们 每 天 睡觉 。|Dōngtiān tāmen měi tiān shuìjiào.|Mùa đông chúng ngủ suốt ngày.|YCT 2 B2,Boya B16,HSK 1 B11|451
 21|睡|shuì|ngủ|早 一点儿 睡 。|Zǎo yìdiǎnr shuì.|Ngủ sớm một chút.|Boya B19,HSK 1 B11|452
 21|起床|qǐchuáng|thức dậy|你 今天 怎么 不 起床 ？|Nǐ jīntiān zěnme bù qǐchuáng?|Sao hôm nay bạn không dậy?|YCT 2 B2,Boya B19,HSK 1 B11|453
-21|看|kàn|nhìn, xem|你 看 ， 这儿 有 很 多 小 鱼 。|Nǐ kàn, zhèr yǒu hěn duō xiǎo yú.|Bạn nhìn này, ở đây có nhiều cá con.|YCT 1 B7,Boya B9,Boya B20,Boya B23,HSK 1 B7|454
-21|听见|tīngjiàn|nghe thấy|同学们 都 没 听见 。|Tóngxuémen dōu méi tīngjiàn.|Các bạn đều không nghe thấy.|HSK 1 B14|455
+21|看|kàn|nhìn, xem|你 看 ， 这儿 有 很 多 小 鱼 。|Nǐ kàn, zhèr yǒu hěn duō xiǎo yú.|Bạn nhìn này, ở đây có nhiều cá con.|YCT 1 B7,Boya B9,Boya B20,Boya B23,HSK 1 B7|81
+21|听见|tīngjiàn|nghe thấy|同学们 都 没 听见 。|Tóngxuémen dōu méi tīngjiàn.|Các bạn đều không nghe thấy.|HSK 1 B14|82
 21|洗|xǐ|giặt, rửa|我 在 洗 衣服 。|Wǒ zài xǐ yīfu.|Tôi đang giặt quần áo.|Boya B16,HSK 2 B3|456
 21|洗澡|xǐzǎo|tắm|我 在 给 它 洗澡 。|Wǒ zài gěi tā xǐzǎo.|Con đang tắm cho nó.|YCT 4 B5|457
 21|做饭|zuòfàn|nấu cơm|星期天 我 也 做饭 。|Xīngqītiān wǒ yě zuòfàn.|Chủ nhật tôi cũng nấu ăn.|HSK 1 B5|458
@@ -531,7 +531,7 @@ const HS_WORDS = `1|一|yī|số 1, một|我 有 一 个 苹果 。|Wǒ yǒu y�
 21|倒|dào|rót|他 给 我 倒 了 一 杯 茶 。|Tā gěi wǒ dào le yì bēi chá.|Anh ấy rót cho tôi một cốc trà.|Boya B21|479
 21|吐|tù|nôn|孩子 生病 了 ， 吐 了 。|Háizi shēngbìng le, tù le.|Đứa bé bị ốm, nôn rồi.|Boya B21|480
 21|丢|diū|mất, đánh rơi|书 和 铅笔 都 丢 了 。|Shū hé qiānbǐ dōu diū le.|Sách và bút chì đều mất rồi.|YCT 3 B9,Boya B14,HSK 3 B1|481
-21|聊天儿|liáotiānr|tán gẫu|和 同学 上网 聊天儿 吧 。 明天 见 ！|Hé tóngxué shàngwǎng liáotiānr ba. Míngtiān jiàn!|Chắc lên mạng tán gẫu với bạn. Mai gặp!|Boya B24,HSK 3 B13|482
+21|聊天儿|liáotiānr|tán gẫu|和 同学 上网 聊天儿 吧 。 明天 见 ！|Hé tóngxué shàngwǎng liáotiānr ba. Míngtiān jiàn!|Chắc lên mạng tán gẫu với bạn. Mai gặp!|Boya B24,HSK 3 B13|328
 21|检查|jiǎnchá|kiểm tra|请 再 检查 一下 。|Qǐng zài jiǎnchá yíxià.|Hãy kiểm tra lại một chút.|HSK 3 B6|483
 21|照顾|zhàogù|chăm sóc|你们 把 它 照顾 得 真 好 。|Nǐmen bǎ tā zhàogù de zhēn hǎo.|Các anh chị chăm nó tốt thật.|HSK 3 B16|484
 21|安静|ānjìng|yên tĩnh|图书馆 里 很 安静 。|Túshūguǎn li hěn ānjìng.|Trong thư viện rất yên tĩnh.|HSK 3 B6|485

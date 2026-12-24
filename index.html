@@ -80,7 +80,7 @@ label{font-weight:600;font-size:15px}input[type=text],textarea,select{width:100%
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:760px){.up1 .g{grid-template-columns:minmax(0,1fr)}.drop{min-height:0}.drop img{height:84px}}
 </style>
-<section class="up1" id="upl" hidden><div class="w"><h2>Biến tài liệu thành bài ôn</h2><p style="color:#cdebdc;margin-top:6px;max-width:64ch">Tải hoặc dán danh sách từ có sẵn nghĩa, mỗi từ một dòng: chữ Hán, pinyin, nghĩa. App làm thẻ có âm thanh, câu hỏi, bài tập viết và luyện nói.</p>
+<section class="up1" id="upl" hidden><div class="w"><h2>Biến tài liệu thành bài ôn</h2><p style="color:#cdebdc;margin-top:6px;max-width:64ch">Tải tệp có từ vựng kèm nghĩa tiếng Việt, dạng danh sách, bảng hay thẻ từ đều được. App tự tách từ, làm thẻ có âm thanh, câu hỏi, bài tập viết và luyện nói.</p>
 <div class="g"><div class="drop" id="drop"><img src="img/panda.png" alt=""><p id="fname"><b>Kéo tệp vào đây</b> hoặc chọn từ máy<br><span style="font-size:14px;color:#cdebdc">Word, PDF, PowerPoint, Excel hoặc văn bản có danh sách từ</span></p><button class="btn" id="pick">Chọn tệp</button><input type="file" id="file" hidden accept=".pdf,.docx,.pptx,.xlsx,.txt,.csv,.md"></div>
 <div class="box"><div><label for="paste">Hoặc dán nội dung</label><textarea id="paste" placeholder="Dán bài khóa hoặc danh sách từ, ví dụ: 苹果 | píngguǒ | quả táo"></textarea></div><div id="parts" hidden></div>
 <div class="two"><div><label for="dlv">Dành cho</label><select id="dlv"></select></div><div id="whw"><label for="wh">Lưu vào</label><select id="wh"><option value="me">Của riêng tôi</option><option value="lib">Kho chung</option></select></div></div>
@@ -132,6 +132,6 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-hei
 </style>
 <dialog id="play" aria-label="Bài luyện"><div class="pt"><button class="ic" id="quit" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><i id="pi"></i></div></div><div id="stage"></div></dialog>
 <dialog id="edit" aria-label="Sửa bài ôn"><div class="in" id="ed"></div></dialog>
-<script src="data.js"></script><script src="hason.js"></script><script src="lib/py.js"></script><script src="pics.js"></script><script src="lib/hanzi-writer.min.js"></script><script src="app.js"></script><script src="pwa.js"></script>
+<script src="data.js"></script><script src="hason.js"></script><script src="lib/py.js"></script><script src="pics.js"></script><script src="lib/hanzi-writer.min.js"></script><script src="doc.js"></script><script src="app.js"></script><script src="pwa.js"></script>
 </body>
 </html>
