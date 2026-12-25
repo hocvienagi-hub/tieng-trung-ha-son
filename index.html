@@ -42,7 +42,15 @@ nav a[aria-current]{background:linear-gradient(#fff,#dcefe5);color:var(--g1);box
 nav a.up{margin-left:auto}
 </style>
 <header><div class="w"><img src="img/logo.png" alt="Logo Trung tâm Tiếng Trung Hà Sơn"><h1>Tiếng Trung Hà Sơn<small>Mở lối tương lai</small></h1><claude-header><button class="btn red" id="inst" hidden>Cài app</button><button class="pts" id="pts" title="Xem tiến độ"></button></claude-header></div></header><div id="insth" hidden><p class="w">Trên iPhone, mở trang này bằng Safari, bấm nút Chia sẻ rồi chọn <b>Thêm vào MH chính</b>.</p></div>
-<nav aria-label="Cấp độ"><div class="w" id="tabs"></div></nav>
+<style>
+#pts:empty{display:none}.gate{background:radial-gradient(90% 60% at 50% 0,#17905f,#063b2b 70%);min-height:calc(100vh - 74px);padding:26px 0 44px}.gate>img{display:block;height:118px;margin:0 auto -8px;position:relative;filter:drop-shadow(0 6px 8px #0006)}
+#gf{width:min(440px,calc(100% - 24px));margin:0 auto;background:#fff;border-radius:22px;padding:20px;display:grid;gap:14px;box-shadow:0 18px 40px #0005}#gf input:not([type=checkbox]){width:100%;border:1.5px solid #b9cdc3;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px;min-height:48px;margin-top:4px}#g-code{text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.gt{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:12px;padding:4px}.gt button{min-height:44px;border-radius:9px;font-weight:600}.gt button[aria-pressed=true]{background:linear-gradient(#0e6b4b,#074531);color:#fff}
+.ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.45}.ck input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--g3)}#ge{color:var(--red);font-weight:600}#ge:empty{display:none}.ln{min-height:44px;color:var(--g2);font-weight:600;text-decoration:underline}
+.me{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:15px;padding:12px 16px}.me>div{display:grid}.me span{font-size:14px}.lg{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.lg time{color:var(--mut);font-variant-numeric:tabular-nums}.lg span{flex:1}.lg .stars{flex:none}.lg .stars svg{fill:#d5e2db}#hl h4{margin:14px 0 2px;font-size:15px;color:var(--g2)}#hm2{margin-top:12px}
+</style>
+<section class="gate" id="gate" hidden><img src="img/panda.png" alt=""><form id="gf"></form></section>
+<div id="main" hidden><nav aria-label="Cấp độ"><div class="w" id="tabs"></div></nav>
 <style>
 .grove{position:relative;overflow:hidden;background:radial-gradient(90% 70% at 72% 0,#1c9a69 0,#0b5a40 45%,#063b2b 100%)}
 .grove>svg{position:absolute;inset:auto 0 0;width:100%;height:78%}
@@ -104,8 +112,8 @@ label{font-weight:600;font-size:15px}input[type=text],textarea,select{width:100%
 footer{background:var(--g1);color:#cdebdc;font-size:14px;padding-block:20px}footer b{color:#fff}
 </style>
 <div class="w panel" id="panel"></div>
-</main>
-<footer><div class="w"><p><b>Trung tâm Tiếng Trung Hà Sơn.</b> Từ, hình và câu mẫu lấy từ tài liệu của trung tâm. Bài đọc và ghi nhớ ngữ pháp là nội dung soạn thêm, giáo viên cần duyệt trước khi dùng dạy. Dữ liệu nét chữ: Hanzi Writer, Make Me a Hanzi (Arphic Public License). Bài học và tiến độ lưu ngay trên máy của bạn.</p></div></footer>
+</main></div>
+<footer><div class="w"><p><b>Trung tâm Tiếng Trung Hà Sơn.</b> Từ, hình và câu mẫu lấy từ tài liệu của trung tâm. Bài đọc và ghi nhớ ngữ pháp là nội dung soạn thêm, giáo viên cần duyệt trước khi dùng dạy. Dữ liệu nét chữ: Hanzi Writer, Make Me a Hanzi (Arphic Public License). Tiến độ, lịch sử học và bài tự tạo được lưu theo tài khoản số điện thoại.</p></div></footer>
 <style>
 dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:radial-gradient(90% 60% at 50% 0,#17905f,#063b2b 70%);color:#fff}
 #play{overflow:auto}.pt{display:flex;align-items:center;gap:14px;padding:12px max(14px,3vw)}.pt .bar{flex:1;background:#ffffff2e}.pt .ic{background:#ffffff22;color:#fff}
@@ -132,6 +140,6 @@ dialog{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-hei
 </style>
 <dialog id="play" aria-label="Bài luyện"><div class="pt"><button class="ic" id="quit" aria-label="Đóng"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="bar"><i id="pi"></i></div></div><div id="stage"></div></dialog>
 <dialog id="edit" aria-label="Sửa bài ôn"><div class="in" id="ed"></div></dialog>
-<script src="data.js?v=8"></script><script src="hason.js?v=8"></script><script src="lib/py.js?v=8"></script><script src="pics.js?v=8"></script><script src="lib/hanzi-writer.min.js?v=8"></script><script src="doc.js?v=8"></script><script src="app.js?v=8"></script><script src="pwa.js?v=8"></script>
+<script src="data.js?v=9"></script><script src="hason.js?v=9"></script><script src="lib/py.js?v=9"></script><script src="pics.js?v=9"></script><script src="lib/hanzi-writer.min.js?v=9"></script><script src="doc.js?v=9"></script><script>window.HS_V = 9</script><script src="config.js?v=9"></script><script src="account.js?v=9"></script><script src="pwa.js?v=9"></script>
 </body>
 </html>

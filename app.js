@@ -17,13 +17,13 @@ const star = '<path d="M12 2l3 6.600 7 .800-5.200 4.800 1.400 7L12 17.700 5.800 
 const stars = n => `<span class="stars" role="img" aria-label="${n} trên 3 sao">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" class="${i <= n ? 'on' : ''}">${star}</svg>`).join('')}</span>`;
 
 /* ---------- dữ liệu của người học ---------- */
-const KEY = 'hason-v1', ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } } };
+const KEY = window.HSAcc.key, ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } } };
 let S = Object.assign({ stars: {}, weak: {}, days: [] }, ls.get(KEY)), mine = ls.get(KEY + '-decks') || [], lib = [];
 let db = null, uid = null, sample = null, tts = null, canLib = false, hot = window.claude?.hot;
 let view = 'mam-non', sel = {}, busy = false, shown = '';
 const today = () => { const d = new Date; return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 let saving = null, dirty = false, synced = false;
-function save() { ls.set(KEY, S); dirty = true; if (!saving && synced) saving = (async () => { while (dirty) { dirty = false; try { await db.doc(`data/users/${uid}/progress`).set(JSON.parse(JSON.stringify(S))); } catch { break; } } saving = null; })(); }
+function save() { ls.set(KEY, S); HSAcc.saved(); dirty = true; if (!saving && synced) saving = (async () => { while (dirty) { dirty = false; try { await db.doc(`data/users/${uid}/progress`).set(JSON.parse(JSON.stringify(S))); } catch { break; } } saving = null; })(); }
 const total = () => Object.values(S.stars).reduce((a, u) => a + Object.values(u).reduce((x, y) => x + y, 0), 0);
 function streak() { let n = 0, d = new Date; const has = () => S.days.includes(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')); if (!has()) d.setDate(d.getDate() - 1); while (has()) { n++; d.setDate(d.getDate() - 1); } return n; }
 
@@ -137,7 +137,8 @@ $('quit').onclick = leave; dlg.addEventListener('close', () => { run++; hush(); 
 function finish(u, a, score) {
   prog(1); const n = score >= .9 ? 3 : score >= .65 ? 2 : 1;
   if (!u.weak) (S.stars[u.id] ||= {})[a] = Math.max(st(u, a), n);
-  if (!S.days.includes(today())) S.days = [...S.days, today()].slice(-400); save();
+  if (!S.days.includes(today())) S.days = [...S.days, today()]; save();
+  HSAcc.log(u.id, u.weak ? 'Ôn từ hay sai' : u.vi, a, n);
   const acts = u.weak ? [] : actsOf(u), nx = acts.find(k => !st(u, k)) || acts[acts.indexOf(a) + 1];
   stage.innerHTML = `<div class="end"><img src="img/panda.png" alt="">${stars(n)}</div><h2>${['', 'Xong rồi, luyện thêm nhé', 'Giỏi lắm', 'Xuất sắc'][n]}</h2><div class="fx"><button class="btn alt" id="ag">Làm lại</button>${nx ? `<button class="btn red" id="nx">Tiếp: ${ACT[nx][0]}</button>` : ''}<button class="btn" id="hm">Về trang bài</button></div>`;
   $('ag').onclick = () => play(u, a); if (nx) $('nx').onclick = () => play(u, nx); $('hm').onclick = leave; $(nx ? 'nx' : 'hm').focus();
@@ -353,10 +354,10 @@ $('make').onclick = async () => {
 };
 const strip = d => { const { lib: _, ...x } = d; return JSON.parse(JSON.stringify(x)); }, pathOf = d => d.lib ? `library/${d.id}` : `data/users/${uid}/lists/decks/${d.id}`;
 async function putDeck(d, toLib) {
-  if (toLib) d.lib = 1; if (!d.lib && !(db && uid)) { mine = [d, ...mine.filter(x => x.id !== d.id)]; if (!ls.set(KEY + '-decks', mine)) throw Error('save'); return; }
+  if (toLib) d.lib = 1; if (!d.lib && !(db && uid)) { mine = [d, ...mine.filter(x => x.id !== d.id)]; if (!ls.set(KEY + '-decks', mine)) throw Error('save'); HSAcc.deck(d.id); return; }
   try { await db.doc(pathOf(d)).set(strip(d)); } catch { throw Error('save'); } const up = a => [d, ...a.filter(x => x.id !== d.id)]; if (d.lib) lib = up(lib); else mine = up(mine);
 }
-async function delDeck(d) { if (d.lib || (db && uid)) await db.doc(pathOf(d)).delete(); if (d.lib) lib = lib.filter(x => x.id !== d.id); else { mine = mine.filter(x => x.id !== d.id); if (!(db && uid)) ls.set(KEY + '-decks', mine); } }
+async function delDeck(d) { if (d.lib || (db && uid)) await db.doc(pathOf(d)).delete(); if (d.lib) lib = lib.filter(x => x.id !== d.id); else { mine = mine.filter(x => x.id !== d.id); if (!(db && uid)) { ls.set(KEY + '-decks', mine); HSAcc.deck(d.id); } } }
 
 /* ---------- gửi bài bằng đường link (bản cài trên máy) ---------- */
 const pipe = async (b, S) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(S)).arrayBuffer());
@@ -391,14 +392,31 @@ function openEdit(d) {
 /* ---------- tiến độ ---------- */
 $('pts').onclick = () => {
   const E = $('edit'), weak = Object.values(S.weak), n = streak(), row = l => { const us = l.id ? UNITS.filter(u => u.level === l.id) : HSU, t = us.reduce((x, u) => x + actsOf(u).length, 0), d = us.reduce((x, u) => x + actsOf(u).filter(k => st(u, k)).length, 0), f = us.filter(u => actsOf(u).every(k => st(u, k))).length; return `<div class="pr"><b>${l.name}</b><div class="bar"><i style="width:${d / t * 100}%"></i></div><span>${f} trên ${us.length} ${l.id ? 'bài' : 'phần'} xong hẳn</span></div>`; };
-  $('ed').innerHTML = `<h2>Tiến độ học</h2><div class="kp"><div><b>${total()}</b>sao</div><div><b>${n}</b>ngày học liền</div><div><b>${S.days.length}</b>ngày đã học</div></div>${LEVELS.map(row).join('')}${row({ id: '', name: 'Kho từ' })}<div><h3>Từ hay sai</h3>${weak.length ? `<div class="ws">${weak.slice(0, 24).map(w => `<button class="wd" data-say="${esc(w.h)}">${zh(w.h)}<span class="py">${esc(w.p)}</span><small>${esc(w.v)}</small></button>`).join('')}</div>` : '<p class="mut">Chưa có từ nào. Trả lời sai ở trò nào, từ đó sẽ nằm ở đây để ôn lại.</p>'}</div><div class="fx" style="justify-content:flex-start">${weak.length > 2 ? '<button class="btn red" id="wk">Ôn các từ này</button>' : ''}<button class="btn alt" id="cx">Đóng</button></div>`;
+  $('ed').innerHTML = `<h2>Tiến độ học</h2><div class="me"><div><b>${esc(HSAcc.who.name)}</b><span class="mut">${esc(HSAcc.who.phone)}</span><span class="mut" id="sy" role="status">${HSAcc.status}</span></div><button class="btn alt" id="lo">Đăng xuất</button></div><div class="kp"><div><b>${total()}</b>sao</div><div><b>${n}</b>ngày học liền</div><div><b>${S.days.length}</b>ngày đã học</div></div>${LEVELS.map(row).join('')}${row({ id: '', name: 'Kho từ' })}<div><h3>Từ hay sai</h3>${weak.length ? `<div class="ws">${weak.slice(0, 24).map(w => `<button class="wd" data-say="${esc(w.h)}">${zh(w.h)}<span class="py">${esc(w.p)}</span><small>${esc(w.v)}</small></button>`).join('')}</div>` : '<p class="mut">Chưa có từ nào. Trả lời sai ở trò nào, từ đó sẽ nằm ở đây để ôn lại.</p>'}</div><div><h3>Lịch sử học <span class="mut" id="ht"></span></h3><div id="hl"></div><button class="btn alt" id="hm2" hidden>Xem cũ hơn</button></div><div class="fx" style="justify-content:flex-start">${weak.length > 2 ? '<button class="btn red" id="wk">Ôn các từ này</button>' : ''}<button class="btn alt" id="cx">Đóng</button></div>`;
+  hist(); $('lo').onclick = async e => { const b = e.currentTarget; b.disabled = true; if (!await HSAcc.logout()) { b.disabled = false; $('sy').textContent = 'Còn kết quả chưa lưu được vì mất mạng. Có mạng rồi hãy đăng xuất.'; } };
   $('ed').onclick = null; $('cx').onclick = () => E.close(); if ($('wk')) $('wk').onclick = () => { E.close(); play({ id: '', words: weak.slice(0, 12), sents: [], weak: 1 }, 'listen'); }; if (!E.open) E.showModal(); E.scrollTop = 0;
 };
+
+function hist() {
+  let { total, list } = HSAcc.history(); const day = t => new Date(t).toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const show = () => { let d = ''; $('ht').textContent = total ? `(${total} lượt)` : ''; $('hl').innerHTML = list.length ? list.map(l => { const x = day(l.at), h = x === d ? '' : `<h4>${x}</h4>`; d = x; return `${h}<div class="lg"><time>${new Date(l.at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}</time><span><b>${esc(l.title)}</b> ${ACT[l.act]?.[0] || ''}</span>${stars(l.stars)}</div>`; }).join('') : '<p class="mut">Học xong phần nào, phần đó sẽ được ghi lại ở đây.</p>'; $('hm2').hidden = list.length >= total || !list.length; };
+  show(); $('hm2').onclick = async e => { const b = e.currentTarget; b.disabled = true; try { const o = await HSAcc.older(list.at(-1).at); list = [...list, ...o]; show(); if (!o.length) b.hidden = true; } catch { b.textContent = 'Cần có mạng để xem tiếp'; } b.disabled = false; };
+}
 
 /* ---------- khởi động ---------- */
 $('whw').hidden = true; $('gvw').hidden = !window.HS_SOAN; $('gv').value = window.HS_SOAN && ls.get(KEY + '-gv') || ''; addEventListener('hashchange', route);
 const start = d => { if (d?.paste) $('paste').value = d.paste; route(); }; hot?.snapshot(() => ({ paste: $('paste').value }));
 if (hot?.ready) hot.ready(start); else start(hot?.data);
+HSAcc.onstatus(() => { if ($('sy')) $('sy').textContent = HSAcc.status; });
+HSAcc.attach({
+  progress: () => S, decks: () => mine,
+  merge(o, clean, ds) { // clean: máy không có gì mới hơn bản trên tài khoản
+    for (const [k, v] of Object.entries(o.stars)) for (const [a, n] of Object.entries(v)) (S.stars[k] ||= {})[a] = Math.max(S.stars[k][a] || 0, n);
+    S.days = [...new Set([...o.days, ...S.days])].sort(); if (clean) S.weak = o.weak; ls.set(KEY, S);
+    if (ds.length) { const ch = new Set(ds.map(d => d.id)); mine = [...ds.filter(d => d.body).map(d => d.body), ...mine.filter(d => !ch.has(d.id))].sort((a, b) => b.at - a.at); ls.set(KEY + '-decks', mine); }
+    if (!dlg.open && !$('edit').open && !(document.activeElement === $('q')) && !busy) draw(); else $('pts').innerHTML = `<span>Tiến độ: </span>${total()} sao`;
+  },
+});
 if (synth) setTimeout(() => { voices(); const n = $('nov'); if (n && hasSound()) n.remove(); }, 1500);
 const use = n => window.claude?.use ? claude.use(n).catch(() => null) : Promise.resolve(null);
 use('sample').then(s => sample = s); use('tts').then(t => { tts = t; });

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><title>Quản lý mã khóa, Tiếng Trung Hà Sơn</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="icon" href="img/logo-s.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{--g1:#063b2b;--g2:#0b5a40;--g3:#138a5c;--ink:#0c2a20;--mut:#4c6359;--line:#d5e2db;--soft:#eef5f1;--red:#b3160f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+h1,h2,p{margin:0}h1{font-size:18px}h2{font-size:22px}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #d79a3a;outline-offset:2px}
+header{background:linear-gradient(#0d6144,#063b2b);color:#fff}header .w{display:flex;gap:12px;align-items:center;padding-block:10px}header img{width:44px;height:44px;border-radius:50%}header button{margin-left:auto}
+.w{max-width:1240px;margin:0 auto;padding-inline:16px}
+.b{min-height:44px;padding:8px 16px;border:0;border-radius:10px;font-weight:600;background:var(--g2);color:#fff}.b.a{background:#fff;color:var(--g2);box-shadow:inset 0 0 0 1.5px var(--line)}.b.r{background:var(--red)}.b:disabled{opacity:.5}
+input[type=text],input[type=tel],input[type=password],input[type=number],input[type=search],select{border:1.5px solid #b9cdc3;border-radius:10px;padding:8px 12px;min-height:44px;background:#fff;width:100%;font-size:16px}
+label{font-weight:600;display:grid;gap:4px}.mut{color:var(--mut)}.er{color:var(--red);font-weight:600}.er:empty{display:none}
+#in{width:min(420px,calc(100% - 24px));margin:36px auto;display:grid;gap:14px}.ln{border:0;background:none;min-height:44px;color:var(--g2);font-weight:600;text-decoration:underline}
+.kp{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:22px 0;border-block:1px solid var(--line)}.kp button{border:0;background:none;text-align:left;padding:12px 14px;border-right:1px solid var(--line)}.kp button:last-child{border:0}.kp b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}.kp button[aria-pressed=true]{background:var(--soft);box-shadow:inset 0 -3px 0 var(--g3)}
+.tb{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tb input{flex:1 1 260px;width:auto}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:13px;color:var(--mut);font-weight:600}th,td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}td.c{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}td small{display:block;color:var(--mut);font-size:13px}td .b{min-height:40px;padding:6px 12px}
+.sc{overflow-x:auto}.t{font-weight:600;white-space:nowrap}.t.k{color:var(--red)}.t.u{color:var(--g3)}.t.s{color:#8a5a00}
+dialog{border:0;border-radius:18px;padding:20px;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);color:var(--ink)}dialog::backdrop{background:#03231a99}#dg{display:grid;gap:14px}.fx{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:700px){.kp{grid-template-columns:1fr 1fr 1fr}.kp button{padding:10px}.kp button:nth-child(3){border-right:0}thead{display:none}tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:0}td:nth-child(1){display:none}td:nth-child(4),td:nth-child(5){grid-column:1}td:empty{display:none}td:last-child{grid-column:2;grid-row:1/4;align-self:center}}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="img/logo.png" alt=""><h1>Quản lý mã khóa</h1><button class="b a" id="out" hidden>Đăng xuất</button></div></header>
+<form id="in" hidden></form>
+<div class="w" id="ad" hidden>
+  <div class="kp" id="kp"></div>
+  <div class="tb"><input type="search" id="q" aria-label="Tìm" placeholder="Tìm mã, tên, số điện thoại, ghi chú"><button class="b" id="next">Lấy mã để bán</button><button class="b a" id="csv">Tải danh sách</button><button class="b a" id="more">Tạo thêm mã</button><button class="b a" id="bk">Tải bản sao lưu</button></div>
+  <p class="er" id="er" role="alert"></p>
+  <div class="sc"><table><thead><tr><th>Số</th><th>Mã khóa</th><th>Tình trạng</th><th>Người học</th><th>Ghi chú</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="mut" id="ft" style="padding:14px 0 40px"></p>
+</div>
+<dialog id="d"><div id="dg"></div></dialog>
+<script src="config.js?v=9"></script>
+<script>
+{
+const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';'), C = window.HS_CFG, KEY = 'hason-qt';
+let tok = sessionStorage.getItem(KEY), all = [], f = 'all', lim = 100;
+const ERR = { sdt: 'Số điện thoại chưa đúng.', sai_mk: 'Số điện thoại hoặc mật khẩu chưa đúng.', mk_ngan: 'Mật khẩu cần từ 6 ký tự.', mk_ngan_qt: 'Mật khẩu quản trị cần từ 8 ký tự.', ma_tl_sai: 'Mã thiết lập chưa đúng hoặc đã dùng rồi.', thu_nhieu: 'Đã nhập sai nhiều lần. Hãy chờ 15 phút.', het_phien: 'Hết phiên làm việc, hãy đăng nhập lại.', sdt_da_co: 'Số điện thoại này đã có tài khoản khác.', ma_sai: 'Không tìm thấy mã này.' }, why = e => ERR[e?.err] || 'Chưa kết nối được máy chủ. Hãy thử lại.';
+async function rpc(fn, a) { let o; try { const r = await fetch(`${C.url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: C.key }, body: JSON.stringify(a) }); if (!r.ok) throw 0; o = await r.json(); } catch { throw {}; } if (o?.err) { if (o.err === 'het_phien') { sessionStorage.removeItem(KEY); tok = null; login(0, ERR.het_phien); } throw { err: o.err }; } return o; }
+const show = c => `HS-${c.slice(2, 6)}-${c.slice(6, 10)}-${c.slice(10)}`, day = t => t ? new Date(t).toLocaleDateString('vi-VN') : '', link = c => new URL('./', location.href).href + '#ma=' + show(c);
+const stt = c => c.locked ? 'k' : c.phone ? 'u' : c.sold ? 's' : 'n', NAME = { k: 'Đang khóa', u: 'Đang dùng', s: 'Đã bán, chưa kích hoạt', n: 'Chưa bán' };
+
+function login(setup, m = '') {
+  $('ad').hidden = $('out').hidden = true; const F = $('in'); F.hidden = false; if ($('d').open) $('d').close();
+  F.innerHTML = `<h2>${setup ? 'Thiết lập quản trị' : 'Đăng nhập quản trị'}</h2>${setup ? '<p class="mut">Mã thiết lập chỉ dùng được một lần, nằm trong tệp danh sách mã khóa của trung tâm.</p><label>Mã thiết lập<input type="text" name="setup" required autocomplete="off"></label>' : ''}<label>Số điện thoại<input type="tel" name="phone" required autocomplete="username"></label><label>Mật khẩu${setup ? ' mới, từ 8 ký tự' : ''}<input type="password" name="pw" required autocomplete="${setup ? 'new' : 'current'}-password"></label><p class="er" role="alert">${esc(m)}</p><button class="b">${setup ? 'Lưu và mở trang quản trị' : 'Đăng nhập'}</button><button type="button" class="ln">${setup ? 'Quay lại đăng nhập' : 'Lần đầu dùng? Nhập mã thiết lập'}</button>`;
+  F.querySelector('.ln').onclick = () => login(!setup);
+  F.onsubmit = async e => { e.preventDefault(); const g = n => F.elements[n].value, b = F.querySelector('.b'); b.disabled = true; try { const o = setup ? await rpc('hs_admin_setup', { setup: g('setup'), phone: g('phone'), pw: g('pw') }) : await rpc('hs_admin_login', { phone: g('phone'), pw: g('pw') }); tok = o.token; sessionStorage.setItem(KEY, tok); await load(); } catch (x) { F.querySelector('.er').textContent = why(x); b.disabled = false; } };
+}
+async function load() { const o = await rpc('hs_admin_list', { token: tok }); all = o.codes; $('in').hidden = true; $('ad').hidden = $('out').hidden = false; draw(); }
+const plain = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+function rows() { const q = plain($('q').value.trim()), z = q.replace(/[^a-z0-9]/g, ''); return all.filter(c => (f === 'all' || stt(c) === f) && (!q || (z && c.code.toLowerCase().includes(z)) || plain(c.name).includes(q) || (z && (c.phone || '').includes(z)) || plain(c.note).includes(q) || String(c.no) === q)); }
+function draw() {
+  const n = k => all.filter(c => stt(c) === k).length;
+  $('kp').innerHTML = [['all', 'Tất cả', all.length], ['n', 'Chưa bán', n('n')], ['s', 'Đã bán, chờ kích hoạt', n('s')], ['u', 'Đang dùng', n('u')], ['k', 'Đang khóa', n('k')]].map(([k, t, v]) => `<button data-f="${k}" aria-pressed="${f === k}"><b>${v}</b>${t}</button>`).join('');
+  const r = rows(); $('tb').innerHTML = r.slice(0, lim).map(c => `<tr><td>${c.no}</td><td class="c">${show(c.code)}</td><td><span class="t ${stt(c)}">${NAME[stt(c)]}</span>${c.used_at ? `<small>Kích hoạt ${day(c.used_at)}</small>` : ''}</td><td>${c.phone ? `${esc(c.name)}<small>${esc(c.phone)}, ${c.days} ngày học, vào gần nhất ${day(c.seen_at)}</small>` : ''}</td><td>${esc(c.note)}</td><td><button class="b a" data-c="${c.code}">Mở</button></td></tr>`).join('');
+  $('ft').innerHTML = r.length ? r.length > lim ? `Đang hiện ${lim} trên ${r.length} mã. <button class="b a" id="ml">Hiện thêm</button>` : `${r.length} mã.` : 'Không có mã nào khớp.'; if ($('ml')) $('ml').onclick = () => { lim += 200; draw(); };
+}
+const upd = (c, x) => rpc('hs_admin_update', { token: tok, code: c.code, locked: null, sold: null, note: null, devices: null, ...x });
+function card(c) {
+  $('dg').innerHTML = `<h2>${show(c.code)}</h2><p><span class="t ${stt(c)}">${NAME[stt(c)]}</span>${c.phone ? `<br>${esc(c.name)}, ${esc(c.phone)}. Đang đăng nhập trên ${c.on} máy.` : ''}</p>
+  <label>Ghi chú (người mua, đơn hàng)<input type="text" id="n" maxlength="200" value="${esc(c.note)}"></label><label>Số máy dùng cùng lúc<input type="number" id="dv" min="1" max="20" value="${c.devices}"></label>
+  <div class="fx"><button class="b" id="s">Lưu</button>${c.phone || c.locked ? '' : `<button class="b a" id="so">${c.sold ? 'Đổi lại thành chưa bán' : 'Đánh dấu đã bán'}</button><button class="b a" id="cp">Chép tin nhắn gửi khách</button>`}<button class="b ${c.locked ? 'a' : 'r'}" id="k">${c.locked ? 'Mở khóa mã' : 'Khóa mã'}</button></div>
+  ${c.phone ? '<label>Đặt mật khẩu mới cho người học<input type="text" id="p" autocomplete="off" placeholder="Từ 6 ký tự"></label><button class="b a" id="ps">Đặt mật khẩu</button><label>Đổi số điện thoại đăng nhập<input type="tel" id="ph" autocomplete="off"></label><button class="b a" id="phs">Đổi số</button>' : ''}
+  <p class="er" id="de" role="status"></p><button class="b a" id="x">Đóng</button>`;
+  const on = (i, g, m) => { if ($(i)) $(i).onclick = async e => { const b = e.currentTarget; b.disabled = true; try { await g(); await load(); card(all.find(x => x.code === c.code)); $('de').textContent = m; } catch (x) { if ($('de')) $('de').textContent = why(x); b.disabled = false; } }; };
+  on('s', () => upd(c, { note: $('n').value, devices: +$('dv').value || 2 }), 'Đã lưu.'); on('so', () => upd(c, { sold: !c.sold }), 'Đã lưu.'); on('k', () => upd(c, { locked: !c.locked }), c.locked ? 'Đã mở khóa. Người học đăng nhập lại là dùng tiếp.' : 'Đã khóa. Máy của người học sẽ bị đăng xuất khi có mạng. Dữ liệu học vẫn giữ.');
+  on('cp', async () => { await navigator.clipboard.writeText(`Mã khóa app Tiếng Trung Hà Sơn của bạn: ${show(c.code)}\nMở link để đăng ký, mã được điền sẵn: ${link(c.code)}\nMỗi mã dùng cho một tài khoản, dùng trọn đời. Vui lòng không chia sẻ mã.`); await upd(c, { sold: true, note: $('n').value }); }, 'Đã chép tin nhắn và đánh dấu đã bán.');
+  on('ps', () => rpc('hs_admin_password', { token: tok, code: c.code, pw: $('p').value }), 'Đã đặt mật khẩu mới.'); on('phs', () => rpc('hs_admin_phone', { token: tok, code: c.code, phone: $('ph').value }), 'Đã đổi số điện thoại.');
+  $('x').onclick = () => $('d').close(); if (!$('d').open) $('d').showModal();
+}
+const save = (name, type, data) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }, ymd = () => new Date().toLocaleDateString('sv');
+const run = (i, g) => $(i).onclick = async e => { const b = e.currentTarget; b.disabled = true; $('er').textContent = ''; try { await g(); } catch (x) { $('er').textContent = why(x); } b.disabled = false; };
+run('next', async () => { await load(); const c = all.find(c => stt(c) === 'n'); if (c) card(c); else $('er').textContent = 'Đã hết mã chưa bán. Hãy bấm Tạo thêm mã.'; });
+run('csv', async () => { const q = s => { s = String(s ?? ''); return '"' + (/^[=+\-@]/.test(s) ? "'" : '') + s.replace(/"/g, '""') + '"'; }; save(`ma-khoa-ha-son-${ymd()}.csv`, 'text/csv', '\ufeff' + [['Số', 'Mã khóa', 'Tình trạng', 'Họ tên', 'Số điện thoại', 'Kích hoạt', 'Vào gần nhất', 'Số ngày học', 'Ghi chú', 'Link đăng ký'], ...rows().map(c => [c.no, show(c.code), NAME[stt(c)], c.name, c.phone && c.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3'), day(c.used_at), day(c.seen_at), c.days, c.note, link(c.code)])].map(r => r.map(q).join(',')).join('\r\n')); });
+run('bk', async () => save(`sao-luu-ha-son-${ymd()}.json`, 'application/json', JSON.stringify(await rpc('hs_admin_backup', { token: tok }))));
+$('more').onclick = () => {
+  $('dg').innerHTML = '<h2>Tạo thêm mã khóa</h2><label>Số lượng, tối đa 1000<input type="number" id="cn" min="1" max="1000" value="100"></label><label>Ghi chú cho lô mã<input type="text" id="ct" maxlength="200"></label><p class="er" id="de" role="alert"></p><div class="fx"><button class="b" id="go">Tạo mã</button><button class="b a" id="x">Đóng</button></div>';
+  $('x').onclick = () => $('d').close(); $('go').onclick = async e => { const b = e.currentTarget; b.disabled = true; try { await rpc('hs_admin_create', { token: tok, n: +$('cn').value, note: $('ct').value }); await load(); $('d').close(); } catch (x) { if ($('de')) $('de').textContent = why(x); b.disabled = false; } }; $('d').showModal();
+};
+$('q').oninput = () => { lim = 100; draw(); }; $('kp').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { f = b.dataset.f; lim = 100; draw(); } }; $('tb').onclick = e => { const b = e.target.closest('[data-c]'); if (b) card(all.find(c => c.code === b.dataset.c)); };
+$('out').onclick = () => { sessionStorage.removeItem(KEY); tok = null; login(); };
+if (tok) load().catch(e => { if (tok) login(0, why(e)); }); else login();
+}
+</script>
+</body>
+</html>
